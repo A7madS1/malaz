@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Our Love</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Cairo', sans-serif;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        color: #fff;
+        text-align: center;
+        overflow-x: hidden;
+    }
+
+    /* قلوب */
+    .heart {
+        position: fixed;
+        top: -10px;
+        font-size: 20px;
+        animation: fall linear infinite;
+        opacity: 0.7;
+    }
+
+    @keyframes fall {
+        to { transform: translateY(110vh); }
+    }
+
+    /* شاشة الباسورد */
+    #login {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    input {
+        padding: 12px;
+        border-radius: 25px;
+        border: none;
+        font-size: 16px;
+        text-align: center;
+    }
+
+    button {
+        margin-top: 15px;
+        padding: 10px 30px;
+        border-radius: 25px;
+        border: none;
+        background: #ff2f68;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    #content {
+        display: none;
+        padding: 30px;
+    }
+
+    /* اسم متحرك */
+    .name {
+        font-size: 42px;
+        font-weight: bold;
+        animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+        from { text-shadow: 0 0 5px #fff; }
+        to { text-shadow: 0 0 20px #fff, 0 0 30px #ff2f68; }
+    }
+
+    .counter {
+        margin-top: 15px;
+        font-size: 22px;
+    }
+
+    audio {
+        margin-top: 20px;
+        width: 80%;
+        max-width: 400px;
+    }
+
+    .text {
+        margin: 25px auto;
+        font-size: 20px;
+        max-width: 600px;
+        line-height: 1.8;
+    }
+
+    .gallery {
+        display: flex;
+        overflow-x: auto;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .photo {
+        text-align: center;
+        flex-shrink: 0;
+    }
+
+    .photo img {
+        height: 220px;
+        border-radius: 20px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    .photo p {
+        margin-top: 8px;
+        font-size: 16px;
+        color: white;
+    }
+</style>
+</head>
+<body>
+
+<script>
+    // قلوب
+    for (let i = 0; i < 25; i++) {
+        let h = document.createElement("div");
+        h.className = "heart";
+        h.innerHTML = "❤️";
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.animationDuration = (3 + Math.random() * 5) + "s";
+        h.style.fontSize = (16 + Math.random() * 24) + "px";
+        document.body.appendChild(h);
+    }
+</script>
+
+<!-- باسورد -->
+<div id="login">
+    <h2>🔒 كلمة السر</h2>
+    <input type="password" id="password" placeholder="اكتب الباسورد">
+    <button onclick="checkPassword()">دخول 💖</button>
+</div>
+
+<!-- المحتوى -->
+<div id="content">
+    <div class="name">❤️ ملاذي ❤️</div>
+
+    <div class="counter" id="daysCounter"></div>
+
+    <audio id="music" controls autoplay loop>
+        <source src="malazz.mpeg" type="audio/mpeg">
+    </audio>
+
+    <div class="text">
+        لسه في بداية كلامنا ... بس وجودك مريح بطريقة حلوة. مبسوط إن الصدفة خلتنا نتعرف
+    </div>
+
+    <div class="gallery">
+
+        <div class="photo">
+            <img src="malaz1.jpeg">
+            <p>أول صورة لينا سوا ومش اخر صوره الجاي احلي معاكي بحبك 💖</p>
+        </div>
+
+        <div class="photo">
+            <img src="malaz2.jpeg">
+            <p></p>
+        </div>
+
+        <div class="photo">
+            <img src="malaz3.jpeg">
+            <p></p>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    const correctPassword = "382004"; // غير الباسورد
+
+    // تاريخ أول يوم اتعرفتوا فيه (سنة-شهر-يوم)
+    const startDate = new Date("2026-01-08");
+
+    function checkPassword() {
+        if (document.getElementById("password").value === correctPassword) {
+            document.getElementById("login").style.display = "none";
+            document.getElementById("content").style.display = "block";
+            document.getElementById("music").play();
+            updateDays();
+        } else {
+            alert("باسورد غلط 💔");
+        }
+    }
+
+    function updateDays() {
+        const today = new Date();
+        const diff = today - startDate;
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        document.getElementById("daysCounter").innerHTML =
+            `❤️ بقالنا ${days} يوم سوا ❤️`;
+    }
+</script>
+
+</body>
+</html>
